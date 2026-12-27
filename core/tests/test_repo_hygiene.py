@@ -60,3 +60,13 @@ class RepoHygieneTests(SimpleTestCase):
 
     def test_debug_never_enabled_in_prod_settings(self):
         self.assertIn("DEBUG = False", (BASE_DIR / "config/settings/prod.py").read_text())
+
+
+class SiteIdentityDocsTests(SimpleTestCase):
+    def test_site_name_and_tagline_documented(self):
+        env_example = (BASE_DIR / ".env.example").read_text()
+        readme = (BASE_DIR / "README.md").read_text()
+        for var in ("SITE_NAME", "SITE_TAGLINE"):
+            self.assertIn(f"{var}=", env_example, var)
+            self.assertIn(var, readme, var)
+        self.assertIn("Achados da Vez", env_example)

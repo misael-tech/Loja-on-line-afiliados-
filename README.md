@@ -8,7 +8,18 @@ e o visitante é redirecionado ao link de afiliado.
 - **Imagens:** Supabase Storage via API S3-compatível (disco local em desenvolvimento)
 - **Hospedagem:** Render (Web Service + gunicorn + WhiteNoise)
 
-> O nome da loja é provisório. Para alterá-lo, mude a variável `SITE_NAME` (e `SITE_TAGLINE`), sem mexer no código.
+> **Nome provisório:** a loja se chama "Achados da Vez" até o nome definitivo ser escolhido.
+> Para mudar, altere apenas as variáveis `SITE_NAME` e `SITE_TAGLINE` (veja abaixo), sem mexer no código.
+
+## Nome e slogan da loja (`SITE_NAME` e `SITE_TAGLINE`)
+
+| Variável | Padrão | Onde aparece |
+|---|---|---|
+| `SITE_NAME` | `Achados da Vez` | Cabeçalho, rodapé, título das páginas, Open Graph, páginas institucionais |
+| `SITE_TAGLINE` | `Seleção de ofertas de várias lojas, num só lugar.` | Home, rodapé e meta description |
+
+- **Local:** edite no arquivo `.env`.
+- **Produção:** altere no painel do Render (*Environment*) e faça um novo deploy/restart. Não é preciso alterar o código.
 
 ## Estrutura
 
@@ -34,6 +45,20 @@ python manage.py runserver
 - Loja: http://localhost:8000/
 - Admin: http://localhost:8000/painel-admin/ (cadastre categorias e produtos)
 - Testes: `python manage.py test`
+
+### Dados de demonstração (opcional)
+
+```bash
+python manage.py seed_demo            # cria categorias e produtos fictícios (não duplica ao repetir)
+python manage.py seed_demo --clear    # remove SOMENTE os dados de demonstração
+```
+
+- Só roda quando você executa o comando; **nunca** é chamado pelo `build.sh`, pelo Render ou pelas migrations.
+- Recusa criar dados com `DEBUG=False` (produção), a menos que use `--allow-production`.
+- Tudo é identificável como demonstração: título `[DEMO] ...`, slug `demo-...`, link `https://example.com/demo/...`
+  (domínio reservado que não leva a nenhuma loja) e imagem com o texto "DEMONSTRAÇÃO".
+- `--clear` só apaga itens que cumprem **todos** esses critérios (e suas imagens e cliques). Produtos reais nunca são tocados.
+  Pode ser usado em produção para limpar uma demonstração.
 
 Em desenvolvimento usa-se SQLite (`db.sqlite3`) e as imagens ficam em `media/` — ambos ignorados pelo Git.
 
