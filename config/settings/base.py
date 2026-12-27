@@ -89,7 +89,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # --- Mídia (uploads de imagens de produtos) ----------------------------------
 # Padrão: disco local (apenas desenvolvimento). Em produção, o `prod.py` troca
 # para o Supabase Storage via API S3-compatível (ver `build_storages`).
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 

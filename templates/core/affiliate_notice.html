@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Aviso de afiliados — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Aviso de afiliados</h1>
+  <p>O {{ SITE_NAME }} participa de programas de afiliados, incluindo (mas não se limitando a) Shopee, Amazon e Mercado Livre. Isso significa que alguns links publicados neste site são <strong>links de afiliado</strong>.</p>
+  <p>Se você clicar em um desses links e concluir uma compra, podemos receber uma comissão da loja. <strong>Isso não altera o preço que você paga.</strong></p>
+  <ul>
+    <li>Os preços exibidos são informativos e podem mudar sem aviso. O valor válido é sempre o exibido na loja no momento da compra.</li>
+    <li>Não somos responsáveis pela venda, entrega, garantia ou atendimento: isso é responsabilidade da loja vendedora.</li>
+    <li>A comissão não influencia a nossa curadoria de forma a prejudicar você.</li>
+  </ul>
+  {% if SITE_CONTACT_EMAIL %}<p>Dúvidas: <a href="mailto:{{ SITE_CONTACT_EMAIL }}">{{ SITE_CONTACT_EMAIL }}</a></p>{% endif %}
+</article>
+{% endblock %}

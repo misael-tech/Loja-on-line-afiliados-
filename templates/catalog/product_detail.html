@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }} — {{ SITE_NAME }}{% endblock %}
+{% block description %}{% if product.short_description %}{{ product.short_description }}{% else %}{{ product.title }} em oferta na {{ product.store_label }}.{% endif %}{% endblock %}
+{% block og_title %}{{ product.title }}{% endblock %}
+{% block og_description %}{% if product.short_description %}{{ product.short_description }}{% else %}{{ product.title }}{% endif %}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_image %}<meta property="og:image" content="{% if '://' in product.image.url %}{{ product.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ product.image.url }}{% endif %}">{% endblock %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Você está em">
+  <a href="{% url 'catalog:home' %}">Início</a> ›
+  {% if product.category %}<a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> ›{% endif %}
+  <span>{{ product.title }}</span>
+</nav>
+
+<article class="detail">
+  <div class="detail-img">
+    <img src="{{ product.image.url }}" alt="{{ product.title }}" width="600" height="600">
+    {% if product.discount_percent %}<span class="badge-off">-{{ product.discount_percent }}%</span>{% endif %}
+  </div>
+  <div class="detail-info">
+    <span class="store">{{ product.store_label }}</span>
+    <h1>{{ product.title }}</h1>
+    {% if product.short_description %}<p class="lead">{{ product.short_description }}</p>{% endif %}
+    {% if product.price %}
+      <p class="price price-lg">
+        {% if product.old_price and product.discount_percent %}<s class="old">R$ {{ product.old_price|floatformat:"2g" }}</s>{% endif %}
+        <strong>R$ {{ product.price|floatformat:"2g" }}</strong>
+      </p>
+    {% else %}
+      <p class="price"><em>Consulte o preço na loja</em></p>
+    {% endif %}
+    <a class="btn btn-lg" href="{{ product.get_redirect_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">Ver oferta na {{ product.store_label }}</a>
+    <p class="small muted">Você será redirecionado para o site da loja. Link de afiliado: podemos receber comissão sem custo extra para você. Preço sujeito a alteração.</p>
+    {% if product.description %}<div class="description"><h2>Sobre o produto</h2>{{ product.description|linebreaks }}</div>{% endif %}
+  </div>
+</article>
+
+{% if related %}<section><h2>Produtos relacionados</h2>{% include "partials/product_grid.html" with items=related %}</section>{% endif %}
+{% endblock %}

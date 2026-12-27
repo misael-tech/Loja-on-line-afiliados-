@@ -1,0 +1,58 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITE_TAGLINE }}{% endblock %}">
+  {% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="canonical" href="{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ SITE_TAGLINE }}{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {% block og_image %}{% endblock %}
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="{% url 'catalog:home' %}">🛍️ {{ SITE_NAME }}</a>
+      <form class="search" action="{% url 'catalog:list' %}" method="get" role="search">
+        <label class="sr-only" for="q">Buscar produtos</label>
+        <input id="q" type="search" name="q" value="{{ query|default:'' }}" placeholder="Buscar produtos…" maxlength="100">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    {% if nav_categories %}
+    <nav class="container cat-nav" aria-label="Categorias">
+      <a href="{% url 'catalog:list' %}">Todos</a>
+      {% for c in nav_categories %}<a href="{{ c.get_absolute_url }}"{% if category and category.pk == c.pk %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </header>
+
+  <div class="disclosure">
+    <div class="container">Alguns links são de afiliados: podemos receber comissão se você comprar, sem custo extra para você. <a href="{% url 'core:affiliate_notice' %}">Saiba mais</a></div>
+  </div>
+
+  <main id="conteudo" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>{{ SITE_NAME }}</strong> — {{ SITE_TAGLINE }}</p>
+      <p class="footer-links">
+        <a href="{% url 'core:about' %}">Sobre</a>
+        <a href="{% url 'core:affiliate_notice' %}">Aviso de afiliados</a>
+        <a href="{% url 'core:privacy' %}">Privacidade</a>
+      </p>
+      <p class="small">Preços e disponibilidade podem mudar a qualquer momento nas lojas parceiras. Confira sempre o valor final no site da loja antes de comprar.</p>
+    </div>
+  </footer>
+</body>
+</html>

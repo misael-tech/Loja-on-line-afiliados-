@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Política de privacidade — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Política de privacidade</h1>
+  <p class="muted small">Modelo básico. Revise com um profissional jurídico antes de operar comercialmente (LGPD — Lei 13.709/2018).</p>
+  <h2>Quais dados coletamos</h2>
+  <p>Este site <strong>não exige cadastro</strong> e não coleta nome, e-mail ou dados de pagamento dos visitantes.</p>
+  <p>Ao clicar em “Ver oferta”, registramos de forma <strong>anônima</strong> o produto clicado, a data/hora, a página de origem e o navegador utilizado. Também geramos um código (hash) irreversível, renovado a cada dia, para evitar contagens duplicadas. <strong>Não armazenamos o seu endereço IP.</strong> Esses dados servem apenas para saber quais produtos despertam mais interesse.</p>
+  <h2>Cookies</h2>
+  <p>Utilizamos apenas cookies técnicos necessários ao funcionamento do site e da área administrativa. Ao ser redirecionado para uma loja parceira, ela poderá usar seus próprios cookies, conforme a política de privacidade dela.</p>
+  <h2>Seus direitos</h2>
+  <p>Você pode solicitar informações sobre os dados tratados{% if SITE_CONTACT_EMAIL %} pelo e-mail <a href="mailto:{{ SITE_CONTACT_EMAIL }}">{{ SITE_CONTACT_EMAIL }}</a>{% endif %}.</p>
+</article>
+{% endblock %}

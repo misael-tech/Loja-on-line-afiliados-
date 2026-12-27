@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sobre — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Sobre o {{ SITE_NAME }}</h1>
+  <p>O {{ SITE_NAME }} reúne uma seleção de produtos de diversas categorias encontrados em lojas como Shopee, Amazon, Mercado Livre e outras, para facilitar a sua busca por boas ofertas.</p>
+  <p><strong>Não vendemos produtos diretamente.</strong> A compra, o pagamento, a entrega e o suporte são feitos pela loja parceira para a qual você é redirecionado.</p>
+  <p>Ganhamos uma comissão quando você compra por meio dos nossos links, sem nenhum custo adicional para você. Veja o <a href="{% url 'core:affiliate_notice' %}">aviso de afiliados</a>.</p>
+  {% if SITE_CONTACT_EMAIL %}<p>Contato: <a href="mailto:{{ SITE_CONTACT_EMAIL }}">{{ SITE_CONTACT_EMAIL }}</a></p>{% endif %}
+</article>
+{% endblock %}
