@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}
+{% block og_title %}{{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ SITE_NAME }}</h1>
+  <p>{{ SITE_TAGLINE }}</p>
+  <a class="btn btn-lg" href="{% url 'catalog:list' %}">Ver todas as ofertas</a>
+</section>
+
+{% if categories %}
+<section>
+  <h2>Categorias</h2>
+  <div class="chips">{% for c in categories %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if featured %}<section><h2>⭐ Em destaque</h2>{% include "partials/product_grid.html" with items=featured %}</section>{% endif %}
+{% if popular %}<section><h2>🔥 Mais acessados</h2>{% include "partials/product_grid.html" with items=popular %}</section>{% endif %}
+
+<section>
+  <h2>Novidades</h2>
+  {% if latest %}
+    {% include "partials/product_grid.html" with items=latest %}
+    <p class="center"><a class="btn btn-outline" href="{% url 'catalog:list' %}">Ver mais produtos</a></p>
+  {% else %}
+    <p class="empty">Em breve, novas ofertas por aqui.</p>
+  {% endif %}
+</section>
+{% endblock %}

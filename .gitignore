@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# Segredos e ambiente local — NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Ferramentas
+.idea/
+.vscode/
+.DS_Store
+.coverage
+htmlcov/
+.pytest_cache/
