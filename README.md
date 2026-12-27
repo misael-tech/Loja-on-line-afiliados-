@@ -81,7 +81,9 @@ Veja [`.env.example`](.env.example): ele documenta separadamente **local** e **p
 5. (Opcional) Para validar o bucket a partir da sua máquina, com as variáveis no `.env` e `USE_SUPABASE_STORAGE=True`:
    `python manage.py check_storage`
 6. Não use a chave `service_role` nem a API REST/Auth do Supabase: o Django é o dono do banco.
-   Mantenha o RLS ativado nas tabelas para que a API pública não exponha dados.
+   As tabelas criadas pelo Django nascem sem RLS; por isso o `build.sh` executa `python manage.py enable_rls`
+   (idempotente) após as migrations, bloqueando o acesso pela API pública (`anon key`). Opcionalmente, desative a
+   *Data API* em *Project Settings → Data API* para fechar de vez essa porta.
 
 ## Passo a passo: Render (quando for publicar)
 
@@ -93,6 +95,26 @@ Veja [`.env.example`](.env.example): ele documenta separadamente **local** e **p
    - rodando `createsuperuser` na sua máquina com `DATABASE_URL` apontando para o Supabase; ou
    - definindo temporariamente `DJANGO_SUPERUSER_USERNAME/EMAIL/PASSWORD` no Render (o `build.sh` cria o usuário) e **removendo-as depois**.
 6. Depois de validar o HTTPS, aumente `SECURE_HSTS_SECONDS` (ex.: 31536000).
+
+## Checklist do primeiro deploy
+
+1. Faça o merge do Pull Request na `main` (ou aponte o Render para a branch `feature/initial-store`).
+2. **Supabase:** crie o projeto → copie a URL do *Session pooler* → crie o bucket **público** `produtos` → gere as chaves S3.
+3. **Render:** *New → Web Service* → conecte o repositório e escolha a branch.
+   - Runtime: Python · Build: `./build.sh` · Start: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+   - Health check path: `/healthz`
+4. Variáveis de ambiente **obrigatórias** (valores no `.env.example`):
+   `DJANGO_SETTINGS_MODULE=config.settings.prod`, `PYTHON_VERSION=3.12.8`, `SECRET_KEY`, `DATABASE_URL`,
+   `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_BUCKET`, `SUPABASE_S3_ACCESS_KEY_ID`,
+   `SUPABASE_S3_SECRET_ACCESS_KEY`, `SUPABASE_PUBLIC_MEDIA_URL`.
+   `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS` só são necessárias com domínio próprio.
+5. Para criar o administrador, defina temporariamente `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` e
+   `DJANGO_SUPERUSER_PASSWORD`, faça o deploy e **remova essas variáveis** em seguida.
+6. Acesse `https://<seu-servico>.onrender.com/painel-admin/`, cadastre uma categoria e um produto **com imagem**
+   (confirma o upload no Supabase Storage) e teste o botão "Ver oferta" (confirma o tracking).
+7. Se o build falhar, leia o log do Render: variáveis ausentes são apontadas pelo nome.
+
+> No plano gratuito do Render o serviço "dorme" após inatividade (primeiro acesso demora ~1 min) e não há Shell.
 
 ## Tracking de cliques e privacidade
 

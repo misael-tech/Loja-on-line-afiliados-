@@ -12,7 +12,7 @@ DEBUG = False  # nunca configurável em produção
 
 SECRET_KEY = env("SECRET_KEY")
 
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])  # opcional: domínio próprio
 # O Render injeta automaticamente o hostname público do serviço.
 _render_host = env("RENDER_EXTERNAL_HOSTNAME", default="")
 if _render_host and _render_host not in ALLOWED_HOSTS:

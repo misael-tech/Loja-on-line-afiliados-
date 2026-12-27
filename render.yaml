@@ -17,10 +17,11 @@ services:
         value: config.settings.prod
       - key: SECRET_KEY
         generateValue: true       # o Render gera um valor aleatório e o mantém privado
-      - key: ALLOWED_HOSTS
-        sync: false               # ex.: www.meudominio.com.br (o *.onrender.com é automático)
-      - key: CSRF_TRUSTED_ORIGINS
-        sync: false
+      # Só se usar domínio próprio (o *.onrender.com é adicionado automaticamente):
+      # - key: ALLOWED_HOSTS
+      #   value: www.meudominio.com.br,meudominio.com.br
+      # - key: CSRF_TRUSTED_ORIGINS
+      #   value: https://www.meudominio.com.br,https://meudominio.com.br
       - key: SITE_NAME
         value: Achados da Vez
       - key: SITE_TAGLINE

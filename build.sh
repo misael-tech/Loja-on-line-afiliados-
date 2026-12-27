@@ -7,6 +7,8 @@ pip install -r requirements.txt
 
 python manage.py collectstatic --no-input
 python manage.py migrate --no-input
+# Supabase: ativa RLS nas tabelas do Django para que a API pública (anon key) não as exponha.
+python manage.py enable_rls
 
 # Opcional: cria o superusuário na primeira vez, se DJANGO_SUPERUSER_USERNAME,
 # DJANGO_SUPERUSER_EMAIL e DJANGO_SUPERUSER_PASSWORD estiverem definidas no Render.
